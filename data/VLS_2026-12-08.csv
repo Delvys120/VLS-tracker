@@ -5,7 +5,6 @@ S606.33,1102 LIENDO LN,The Village Santiago,Sumter,San Lucas,347500,2,2,1146,"1 
 L53V.3,6647 MARY LOOP,The Village of Newell,Lake,Seabreeze-V,379900,3,2,1525,2 Car Garage,,28.77089375,-81.95167743,A,P,,252057
 L15.5048,1223 MARIA CT,The Village Del Mar,Lake,Gulf Breeze,299900,2,2,1454,,,28.93030953,-81.95297075,A,P,,251739
 S629.46,3474 CONNOR WAY,The Village of Hammock at Fenney,Sumter,Newport,395000,3,2,1510,2 Car Garage,,28.79822474,-82.04383139,A,P,M9rBbUMDfMo,252056
-S719.77,2130 LOCKLIN LN,The Village of McClure,Sumter,Newport,399900,3,2,1473,2 Car Garage,,28.79549098,-82.00635804,A,P,,252082
 S629.53,5541 WIGGINS TER,The Village of Hammock at Fenney,Sumter,Newport,435000,3,2,1510,2 Car Garage,,28.79863916,-82.0441768,A,P,,252148
 S30.42,2589 CARIBE DR,The Village Santiago,Sumter,Belle Grove,419500,3,2,1768,2 Car Garage,,28.94971936,-81.99819622,A,P,,251706
 S1M.198,2629 RUTER WAY,Middleton - Family Neighborhood,Sumter,Rock Paper Scissors,339000,3,2,1520,2 Car Garage,,28.75032133,-82.02026131,A,P,,251443
@@ -24,14 +23,14 @@ S289V.32,1674 NATHAN ST,The Village of Oak Hollow,Sumter,Tall Pine-F,389000,3,2,
 S219V.134,7635 KELLEY MARGARET PL,The Village of Shady Brook,Sumter,Tall Pine-F,389727,3,2,1459,2 Car Garage,,28.7475369,-81.98901492,A,P,,251649
 L79V.8,7535 ALYSHA AVE,The Village of Dabney,Lake,Arlington,389900,3,2,1656,2 Car Garage,,28.74908355,-81.91628045,A,P,4yvXyICX6_c,248891
 S822.22,2202 BENHOGAN PL,The Village of Tamarind Grove,Sumter,Arlington,625000,3,2,1656,"1 Car, plus Golf Car Garage",Swimming Pool,28.87563538,-82.00819723,A,P,,251332
-L82V.26,478 LAMINGTON LN,The Village of Dabney,Lake,Arlington,599000,3,2,1656,2 Car Garage,Swimming Pool,28.7512009,-81.90910334,A,P,Detbq5rl43g,251518
+L82V.26,478 LAMINGTON LN,The Village of Dabney,Lake,Arlington,574000,3,2,1656,2 Car Garage,Swimming Pool,28.7512009,-81.90910334,A,P,Detbq5rl43g,251518
 S736.3,5912 KAPLAN CT,The Village of Monarch Grove,Sumter,Arlington,419876,3,2,1633,2 Car Garage,,28.78948401,-81.99786285,A,P,,251694
 S969.40,2903 CHARLEVOIX ST,The Village of Collier at Alden Bungalows,Sumter,Arlington,679600,3,2,1794,2 Car Garage,,28.84969973,-82.0276991,A,P,,251897
 S966.27,3930 E TORCH LAKE DR,The Village of Collier at Antrim Dells,Sumter,Arlington,629000,3,2,1794,2 Car Garage,Swimming Pool,28.83906097,-82.01261604,A,P,,252110
 S729.1,2476 MARJA ST,The Village of Marsh Bend,Sumter,Arlington,876500,3,2,1630,3 + Car Garage,,28.81104887,-82.01584837,A,P,vwrP3DY_gxg,252144
 S844.20,1238 CADIZ TER,The Village Hacienda,Sumter,Arlington,639000,3,2,1664,2 Car Garage,Swimming Pool,28.94440627,-81.96308244,A,P,,252210
 S623.17,5843 HOWELL TER,The Village of Fenney,Sumter,Cottage,219000,1,1,822,,,28.79139708,-82.02871245,A,P,,248970
-L62V.44,7180 FAY CT,The Village of Lake Denham,Lake,Cottage,215000,1,1,854,"1 Car, plus Golf Car Garage",,28.75838058,-81.93857155,A,P,,249648
+L62V.44,7180 FAY CT,The Village of Lake Denham,Lake,Cottage,205000,1,1,854,"1 Car, plus Golf Car Garage",,28.75838058,-81.93857155,A,P,,249648
 S105.34,1037 RUSSELL LOOP,The Village of Bridgeport at Lake Sumter,Sumter,St. Augustine,1195000,4,3,3516,"2 Car, plus Golf Car Garage",,28.91333809,-81.98089782,A,P,aWsVi6Dn_dY,251635
 S102.8,1596 BLACK LAKE DR,The Village of Bridgeport at Lake Miona,Sumter,St. Augustine,1900000,3,3,3448,"2 Car, plus Golf Car Garage",Swimming Pool,28.90838019,-81.99132875,A,P,,252212
 S660.22,2053 BONHAM LN,The Village of Poinciana,Sumter,Stoneybrook,499000,3,2,1612,"1 Car, plus Golf Car Garage",,28.88354872,-81.99021483,A,P,,251743
@@ -45,7 +44,7 @@ S828.48,1167 CREEKSIDE DR,The Village of Bridgeport-Creekside Landing,Sumter,Bon
 S643.30,721 ROSELLA PL,The Village of Winifred,Sumter,Bonita,366900,3,2,1403,"1 Car, plus Golf Car Garage",,28.91577091,-81.9961671,A,P,,252135
 S816.43,1796 HORTENSIA PL,The Village of St. Charles,Sumter,Bonita,415000,3,2,1397,"1 Car, plus Golf Car Garage",,28.8850706,-81.99687594,A,P,,252377
 S184V.34,1927 PANLILIO LOOP,The Village of Well Point,Sumter,Dove,584900,3,3,1924,"2 Car, plus Golf Car Garage",,28.78168121,-82.00041035,A,P,ANbiZP69Es4,252026
-M65.204,16689 SE 78TH LIVE OAK AVE,The Village of Calumet Grove,Marion,Dogwood,348900,3,2,1478,2 Car Garage,,28.97962303,-82.02330851,A,P,,252046
+M65.204,16689 SE 78TH LIVE OAK AVE,The Village of Calumet Grove,Marion,Dogwood,340000,3,2,1478,2 Car Garage,,28.97962303,-82.02330851,A,P,,252046
 S76.43,635 HARTFORD LN,The Village of Belvedere,Sumter,Dogwood,389000,3,2,1473,2 Car Garage,,28.91790962,-82.01493933,A,P,2Iw8d3pffdU,252071
 S227.29,2812 CEDAR GROVE LOOP,The Village of Pinellas,Sumter,Williamsburg,1464000,3,2,2780,3 Car Garage,Swimming Pool,28.86182474,-82.00924342,A,P,KJLthBe6kus,251419
 S83V.15,5532 BRETT WAY,The Village of Hawkins,Sumter,Ottawa,674900,3,3,1901,"2 Car, plus Golf Car Garage",,28.79927891,-81.98091032,A,P,kciEB3V_3hQ,250490
@@ -74,6 +73,7 @@ L80V.41,7544 KUENHER CT,The Village of Dabney,Lake,Topaz,309900,2,2,1198,2 Car G
 L46V.22,1748 PHIFER PL,The Village of Newell,Lake,Topaz,334000,2,2,1198,2 Car Garage,,28.77093426,-81.94406744,A,P,,251608
 L67V.55,1245 LACHAPELLE LN,The Village of Lake Denham,Lake,Topaz,298000,2,2,1198,2 Car Garage,,28.75924331,-81.93024294,A,P,,251701
 L62V.30,7208 DENVER AVE,The Village of Lake Denham,Lake,Topaz,324900,2,2,1198,2 Car Garage,,28.75761552,-81.93890762,A,P,,251721
+L42V.1,6524 PETER LN,The Village of Newell,Lake,Topaz,319900,2,2,1198,2 Car Garage,,28.77456441,-81.9492978,A,P,,251761
 S95V.38,5428 BOAZ AVE,The Village of St. Johns,Sumter,Topaz,298000,2,2,1223,2 Car Garage,,28.80128017,-81.99054555,A,P,dC6HZHaWUIo,251799
 S234V.4,7482 FRIMPTER PL,The Village of Waters Edge,Sumter,Topaz,304900,2,2,1220,2 Car Garage,,28.7513307,-81.98215406,A,P,,251815
 S220V.38,7618 CHERYL CT,The Village of Shady Brook,Sumter,Topaz,284900,2,2,1209,2 Car Garage,,28.74788568,-81.9911715,A,P,,251858
@@ -119,7 +119,6 @@ S82V.10,1270 MANUEL CIR,The Village of Hawkins,Sumter,Lilac,519000,3,2,1918,"2 C
 S117V.82,3009 SENTELL ST,The Village of DeLuna,Sumter,Lilac,695000,3,2,1918,"2 Car, plus Golf Car Garage",,28.82561907,-82.03014391,A,P,,251670
 S199.6,885 GREENWICH PL,The Village of Charlotte,Sumter,Lilac,489500,3,2,1956,"2 Car, plus Golf Car Garage",,28.85045369,-81.97180517,A,P,EODvcbyBRn4,252175
 S47V.123,954 CIESCO RD,The Village of Bradford,Sumter,Lilac,475000,3,2,1918,"2 Car, plus Golf Car Garage",,28.79782171,-81.97363981,A,P,RnpsaGHsNz8,252227
-S218V.40,1438 TOBY TER,The Village of Shady Brook,Sumter,Durham,375000,2,2,1299,2 Car Garage,,28.74456464,-81.98689609,A,P,,251813
 S972.31,2893 FEUSTEL AVE,The Village of Sanibel at Clifford,Sumter,Durham,425000,2,2,1150,"1 Car, plus Golf Car Garage",,28.86308171,-81.95761028,A,P,,252189
 S213V.9,1676 STRUTHERS LN,The Village of Moultrie Creek,Sumter,Durham,374000,2,2,1299,2 Car Garage,,28.75267728,-81.99354341,A,P,qemQyf-a_Mo,252214
 S113V.13,3124 MONUMENT WAY,The Village of Richmond,Sumter,Durham,399000,2,2,1299,2 Car Garage,,28.83413941,-82.03347531,A,P,,252263
@@ -129,7 +128,6 @@ L10.2158,1528 E SCHWARTZ BLVD,The Village of Country Club Hills,Lake,Corpus Chri
 S41.248,1818 CAPTIVA CT,The Village of Belle Aire,Sumter,Corpus Christi,279500,3,2,1339,"1 Car, plus Golf Car Garage",,28.95883665,-82.01458987,A,P,,251230
 S2.251,803 RAMOS DR,The Village Rio Grande,Sumter,Corpus Christi,299985,2,2,1248,2 Car Garage,,28.93385995,-81.95777017,A,P,bi3HBWIb0eQ,251923
 S87.36,875 REED TER,The Village of Lynnhaven,Sumter,Corpus Christi,349900,3,2,1240,,,28.91210986,-82.01381027,A,P,Gkxu9PEm8iQ,251990
-S89.85,751 EVELYNTON LOOP,The Village of Lynnhaven,Sumter,Corpus Christi,320500,3,2,1240,"1 Car, plus Golf Car Garage",,28.91369669,-82.02081211,A,P,pjWn9BL6tk4,252089
 S1.167,612 LISBON LN,The Village Rio Grande,Sumter,Corpus Christi,337500,2,2,1383,2 Car Garage,,28.92946755,-81.95767883,A,P,lEz35jbf_qY,252165
 S85.2,2276 LOCKWOOD LOOP,The Village of Lynnhaven,Sumter,Corpus Christi,329977,3,2,1240,"1 Car, plus Golf Car Garage",,28.91424796,-82.01030026,A,P,,252327
 M63.47,7100 SE 172ND HAZELWOOD LOOP,The Village of Chatham,Marion,Live Oak,949711,3,2,2540,"2 Car, plus Golf Car Garage",Swimming Pool,28.97275216,-82.03153754,A,P,,251811
@@ -176,18 +174,19 @@ S59V.96,290 PELCHAT PL,The Village of Citrus Grove,Sumter,Sun Kissed,399000,3,2,
 S229V.56,1476 DENISON PL,The Village of Shady Brook,Sumter,Sun Kissed,367500,3,2,1392,2 Car Garage,,28.75037557,-81.98771417,A,P,,252099
 S50V.53,811 JOYCE LN,The Village of St. Catherine,Sumter,Sun Kissed,388500,3,2,1392,,,28.79420874,-81.96994984,A,P,,252168
 S153.60,2622 BERRINGTON LOOP,The Village of St. James,Sumter,Sun Kissed,389000,3,2,1392,"2 Car, plus Golf Car Garage",,28.86997138,-82.00129728,A,P,,252280
-S170.153,2509 ELDON PL,The Village of Buttonwood,Sumter,Sun Kissed,399000,3,2,1392,"2 Car, plus Golf Car Garage",,28.88897061,-82.01679656,A,P,,252313
+S170.153,2509 ELDON PL,The Village of Buttonwood,Sumter,Sun Kissed,399000,3,2,1392,"2 Car, plus Golf Car Garage",,28.88897061,-82.01679656,A,P,lJzJkDdrokk,252313
 S133V.66,4203 BALCHARAN TER,The Village of DeLuna,Sumter,Ivy,780000,4,2,2554,2 Car Garage,,28.83125977,-82.04091749,A,P,l_x87x_G5lo,251604
 S9F.123,5854 RUTLAND AVE,The Village of Fenney,Sumter,Mason,619900,4,3,2315,"2 Car, plus Golf Car Garage",,28.79113364,-82.02567053,A,P,,250658
 L83V.4,489 VERLANDER ST,The Village of Dabney,Lake,Mason,735000,4,3,2270,"2 Car, plus Golf Car Garage",,28.75059495,-81.90982687,A,P,NHWBVRbwdvo,250997
 S34V.1,1884 BEGAN PL,The Village of Linden,Sumter,Mason,749000,4,3,2276,3 Car Garage,,28.79676452,-81.99944142,A,P,s0VV5kcbO3c,251425
-S83V.3,5600 BRETT WAY,The Village of Hawkins,Sumter,Mason,799900,4,3,2276,"2 Car, plus Golf Car Garage",,28.79753635,-81.98223892,A,P,,251426
+S83V.3,5600 BRETT WAY,The Village of Hawkins,Sumter,Mason,749000,4,3,2276,"2 Car, plus Golf Car Garage",,28.79753635,-81.98223892,A,P,,251426
 S9F.114,5839 COLSON CT,The Village of Fenney,Sumter,Mason,650000,4,3,2276,3 Car Garage,,28.79150808,-82.02594467,A,P,,251828
 S172V.11,6489 BUTCHER TER,The Village of Oak Hollow,Sumter,Mason,875000,4,3,2267,"2 Car, plus Golf Car Garage",,28.77558654,-81.98958974,A,P,,252255
 S98V.74,2144 LANDREA LOOP,The Village of St. Johns,Sumter,Mason,999000,4,3,2291,3 Car Garage,Swimming Pool,28.81112935,-82.00790552,A,P,,252261
 S225V.37,7873 STACEY CARTER AVE,The Village of Shady Brook,Sumter,Mason,679000,4,3,2267,"2 Car, plus Golf Car Garage",,28.74163144,-81.99254797,A,P,,252275
 S15.82,510 CARRERA DR,The Village de La Vista,Sumter,Catalina II,369000,2,2,1348,2 Car Garage,,28.92673149,-81.96473787,A,P,TsMKJCWzXC8,252291
 L78V.26,707 CHERRY CREEK WAY,The Village of Dabney,Lake,Starling,897000,3,2,1916,"2 Car, plus Golf Car Garage",Swimming Pool,28.74997296,-81.91504941,A,P,,250808
+S222V.23,8010 JOEDY CARTER PATH,The Village of Shady Brook,Sumter,Starling,1499000,3,2,1993,"2 Car, plus Golf Car Garage",Swimming Pool,28.73810535,-81.99125764,A,P,,252402
 S223.54,1904 WENTWORTH LN,The Village of Collier,Sumter,Holly,850000,3,2,2465,"2 Car, plus Golf Car Garage",Swimming Pool,28.85229766,-82.00014422,A,P,p6sKZZ2VxiQ,252208
 S833.365,11325 STEWART LOOP,Oxford Oaks - Family Neighborhood,Sumter,Palm Beach-OO,339900,3,2,1758,2 Car Garage,,28.92155199,-82.04227687,A,P,zfbNo7E7U9U,251226
 L16.5248,737 AGUA WAY,The Village El Cortez,Lake,Cedar Key,320000,2,2,1248,2 Car Garage,,28.93254361,-81.94334447,A,P,,250891
@@ -208,14 +207,12 @@ S71V.171,560 CAPUTO CT,The Village of Citrus Grove,Sumter,Indigo,539900,3,3,1869
 S47V.76,1151 MAYNARD PATH,The Village of Bradford,Sumter,Indigo,549000,3,3,1869,"2 Car, plus Golf Car Garage",,28.79803488,-81.97675789,A,P,,252140
 S103V.65,4587 JILL ST,The Village of St. Johns,Sumter,Indigo,759000,3,3,1901,"2 Car, plus Golf Car Garage",Swimming Pool,28.82197681,-82.01745053,A,P,qHrsWZeUvuM,252199
 S117V.134,3054 BRODEUR AVE,The Village of DeLuna,Sumter,Indigo,539800,3,3,1901,"2 Car, plus Golf Car Garage",,28.82522566,-82.03167657,A,P,,252222
-S195.125,558 WOODBRIDGE WAY,The Village of Osceola Hills,Sumter,Indigo,750000,3,3,1869,"2 Car, plus Golf Car Garage",,28.8282257,-81.96272537,A,P,pVbZR5uCyoo,252241
 S48V.81,5757 MARUSEK AVE,The Village of St. Catherine,Sumter,Indigo,574900,3,3,1901,"2 Car, plus Golf Car Garage",,28.79336888,-81.97444861,A,P,HWmTuwhinp8,252248
 S110V.57,2800 CHIMBORAZO WAY,The Village of Richmond,Sumter,Indigo,1100000,3,3,1869,"2 Car, plus Golf Car Garage",Swimming Pool,28.82973494,-82.02671569,A,P,o6YK9gG_puI,252273
 S18V.26,2144 BILLER CIR,The Village of McClure,Sumter,Indigo,799900,3,3,1975,"2 Car, plus Golf Car Garage",Swimming Pool,28.79720871,-82.00557397,A,P,,252387
 S159.79,2392 HOOK HOLLOW TER,The Village of Tamarind Grove,Sumter,Sandcastle,319900,3,2,1276,"1 Car, plus Golf Car Garage",,28.87453649,-82.01413282,A,P,,251707
 S600.73,2138 ESCOBAR AVE,The Village Santo Domingo,Sumter,Vineyard,259000,2,1,1034,"1 Car, plus Golf Car Garage",,28.94805999,-81.97847398,A,P,,251457
 S719.6,2170 SCHULZ WAY,The Village of McClure,Sumter,Winslow,439000,3,2,1743,2 Car Garage,,28.79452055,-82.00739296,A,P,CVFnhR2G5hk,250780
-S732.6,1976 STENERSON ST,The Village of Linden,Sumter,Winslow,489000,3,2,1806,"2 Car, plus Golf Car Garage",,28.79567138,-82.0021783,A,P,,251166
 S969.155,3431 LEELANAU CT,The Village of Collier at Alden Bungalows,Sumter,Winslow,569000,3,2,1938,2 Car Garage,,28.84935997,-82.02824513,A,P,,251385
 S113V.7,3096 MONUMENT WAY,The Village of Richmond,Sumter,Winslow,472500,3,2,1794,2 Car Garage,,28.83413776,-82.03267886,A,P,,251392
 S619.4,2470 DOOLEY ST,The Village of DeSoto,Sumter,Winslow,589900,3,2,1772,2 Car Garage,,28.79304069,-82.01602611,A,P,,251617
@@ -224,26 +221,27 @@ S969.51,2851 CHARLEVOIX ST,The Village of Collier at Alden Bungalows,Sumter,Wins
 S744.1,4619 LAZDOWSKI WAY,The Village of Chitty Chatty,Sumter,Winslow,585000,3,2,1986,"2 Car, plus Golf Car Garage",,28.82055707,-81.9701038,A,P,,251711
 L82V.55,522 VAN DEEN PL,The Village of Dabney,Lake,Winslow,455000,3,2,1791,2 Car Garage,,28.7515084,-81.91046253,A,P,QJI1TDQPh7I,251774
 S177V.57,1588 KAYDEE LN,The Village of Well Point,Sumter,Winslow,448900,3,2,1799,2 Car Garage,,28.78089825,-81.99109688,A,P,,251829
-S719.78,2126 LOCKLIN LN,The Village of McClure,Sumter,Winslow,409900,3,2,1734,2 Car Garage,,28.79553469,-82.0062266,A,P,,252088
+S719.78,2126 LOCKLIN LN,The Village of McClure,Sumter,Winslow,399900,3,2,1734,2 Car Garage,,28.79553469,-82.0062266,A,P,MITFaSpUCno,252088
 S844.11,1209 CADIZ TER,The Village Hacienda,Sumter,Winslow,649900,3,2,1799,2 Car Garage,,28.9437701,-81.96348311,A,P,,252266
 S719.40,2096 SCHULZ WAY,The Village of McClure,Sumter,Winslow,639900,3,2,1743,2 Car Garage,,28.79548453,-82.00565739,A,P,,252314
 S98V.22,2149 LANDREA LOOP,The Village of St. Johns,Sumter,Grand Rapids,799000,3,3,1923,"2 Car, plus Golf Car Garage",,28.81077089,-82.00810037,A,P,,252362
 S146V.74,1798 LYNN KEANE LOOP,The Village of Well Point,Sumter,Whispering Pine-F,449900,3,2,1718,2 Car Garage,,28.78370919,-81.99673782,A,P,,251423
 L33.125,942 KOLLER CT,The Village of Pine Hills,Lake,Begonia,439000,3,2,1807,"2 Car, plus Golf Car Garage",,28.84909771,-81.94343925,A,P,,250214
 S220.167,3592 FIREFLY CT,The Village of Hillsborough,Sumter,Begonia,519900,3,2,1890,"2 Car, plus Golf Car Garage",,28.84609158,-82.00729056,A,P,,251072
-S194.40,4350 SPRINGDALE PATH,The Village of Osceola Hills,Sumter,Begonia,665000,3,2,2024,"2 Car, plus Golf Car Garage",,28.82642553,-81.96638298,A,P,,251205
+S194.40,4350 SPRINGDALE PATH,The Village of Osceola Hills,Sumter,Begonia,648000,3,2,2024,"2 Car, plus Golf Car Garage",,28.82642553,-81.96638298,A,P,,251205
 S205.209,1132 ALLAIRE LOOP,The Village of Fernandina,Sumter,Begonia,439000,3,2,1860,"2 Car, plus Golf Car Garage",,28.85284842,-81.98172057,A,P,,251550
 S214.81,1395 RESTHAVEN WAY,The Village of Gilchrist,Sumter,Begonia,499000,3,2,1890,"2 Car, plus Golf Car Garage",,28.8536345,-81.98660333,A,P,,251564
 L66V.62,7183 TUCSON TRL,The Village of Lake Denham,Lake,Begonia,679000,3,2,1949,"2 Car, plus Golf Car Garage",,28.75817305,-81.92828978,A,P,3R2mGK25wTE,251814
 S177.133,903 VANILLA LEAF PL,The Village of Sanibel,Sumter,Begonia,539000,3,2,1860,"2 Car, plus Golf Car Garage",,28.86016056,-81.97239171,A,P,,251857
 S148.54,1725 DUTCHESS LOOP,The Village of St. Charles,Sumter,Begonia,488800,3,2,1896,"2 Car, plus Golf Car Garage",,28.8765116,-81.99524493,A,P,,251914
 S43V.73,1994 DEMPSEY LN,The Village of Linden,Sumter,Begonia,519900,3,2,2024,"2 Car, plus Golf Car Garage",,28.79048617,-82.00259319,A,P,,251916
-S141.1,2523 BLACKSBURG WAY,The Village of Bonita,Sumter,Begonia,549000,3,2,1856,"2 Car, plus Golf Car Garage",,28.87231113,-81.97879406,A,P,,252007
+S141.1,2523 BLACKSBURG WAY,The Village of Bonita,Sumter,Begonia,549000,3,2,1856,"2 Car, plus Golf Car Garage",,28.87231113,-81.97879406,A,P,a6utoEMp1pw,252007
 S139.57,2714 BIANCA CT,The Village of Hemingway,Sumter,Begonia,410000,3,2,1916,"2 Car, plus Golf Car Garage",,28.86760322,-81.96886258,A,P,,252186
 S237.60,3832 BARREL LOOP,The Village of Dunedin,Sumter,Begonia,624900,3,3,2081,"2 Car, plus Golf Car Garage",,28.84134391,-81.98899091,A,P,,252215
 S176.172,2916 ASHER PATH,The Village of Sanibel,Sumter,Begonia,589000,3,2,1860,"2 Car, plus Golf Car Garage",,28.86290577,-81.97014653,A,P,njEWO2OZvb4,252283
 S216.144,1645 QUAKER CT,The Village of Hillsborough,Sumter,Begonia,629000,3,3,2076,"2 Car, plus Golf Car Garage",,28.85130695,-81.99296213,A,P,HGhtbPqOKjY,252337
 S91.18,1420 STRATON WAY,The Village of Sunset Pointe,Sumter,Juniper,575000,3,2,2174,2 Car Garage,,28.896785,-81.98766718,A,P,SVF_N3ACgSE,250889
+S221.41,2063 VISION CT,The Village of Hillsborough,Sumter,Juniper,565000,3,2,2013,3 Car Garage,,28.84055434,-82.00449952,A,P,,252343
 S144V.77,1965 MACPHAIL PL,The Village of Well Point,Sumter,Dabney-C,449000,3,2,1710,"2 Car, plus Golf Car Garage",,28.784234,-82.00152399,A,P,rKFtwd0zf_A,252219
 S219V.43,7583 CHRIS CORLEY LOOP,The Village of Shady Brook,Sumter,Dabney-C,684900,3,2,1756,"2 Car, plus Golf Car Garage",Swimming Pool,28.74854773,-81.98885468,A,P,,252359
 S12.10,1810 PALO ALTO AVE,The Village Palo Alto,Sumter,Austin,289727,2,2,1076,"1 Car, plus Golf Car Garage",,28.93784312,-81.96898951,A,P,,250726
@@ -262,7 +260,6 @@ S70.287,628 SHALIMAR ST,The Village of Winifred,Sumter,Bougainvillea,339900,3,2,
 S33.203,3056 MAYWOOD CT,The Village of Glenbrook,Sumter,Bougainvillea,358500,3,2,1392,2 Car Garage,,28.94633562,-82.00346343,A,P,VLAZ9F4WZkg,251441
 S57V.13,6006 CONLEY CT,The Village of Citrus Grove,Sumter,Bougainvillea,399900,3,2,1410,"2 Car, plus Golf Car Garage",,28.78770945,-81.96233344,A,P,,251796
 S71V.80,6273 MERHOTTEIN LOOP,The Village of Citrus Grove,Sumter,Bougainvillea,415000,3,2,1410,2 Car Garage,,28.78128387,-81.96091011,A,P,-87l6RX3lRo,252074
-S71.54,1703 RENWICK WAY,The Village of Winifred,Sumter,Bougainvillea,399900,3,2,1527,2 Car Garage,,28.91230219,-81.99462348,A,P,hpV5aqa_9VU,252160
 L28.8,3135 BURNS DR,The Village of Pine Ridge,Lake,Bougainvillea,364945,3,2,1527,2 Car Garage,,28.85687243,-81.93765571,A,P,,252229
 S95.139,1642 GOLDEN RIDGE DR,The Village of Poinciana,Sumter,Bougainvillea,465000,3,2,1527,2 Car Garage,,28.8900677,-81.99318809,A,P,,252349
 S33.332,3049 HOBART CT,The Village of Glenbrook,Sumter,Ashland III,359000,3,2,1472,2 Car Garage,,28.95055466,-82.00267265,A,P,,251756
@@ -274,10 +271,8 @@ L49V.63,6412 MCKNIGHT LOOP,The Village of Newell,Lake,Lantana,630000,3,2,2031,"2
 S120.57,1137 OSWEGO LN,The Village of Sabal Chase,Sumter,Lantana,789000,3,2,2251,"2 Car, plus Golf Car Garage",,28.88975186,-81.97915421,A,P,,251422
 S92.99,1649 HARTSVILLE TRL,The Village of Sunset Pointe,Sumter,Lantana,875000,3,2,2021,"2 Car, plus Golf Car Garage",,28.89873118,-81.99281759,A,P,HEAWrjU95Sk,251430
 S30V.9,2572 MAISTO PL,The Village of DeLuna,Sumter,Lantana,969000,3,2,2016,"2 Car, plus Golf Car Garage",Swimming Pool,28.81496529,-82.01837248,A,P,FJM0K8T5Yss,251769
-S116.50,1609 EASTOVER TER,The Village of Mallory Square,Sumter,Lantana,549000,3,2,1978,"2 Car, plus Golf Car Garage",,28.89408726,-81.96168198,A,P,,251879
 S136.124,996 BAISLEY TRL,The Village of Bonita,Sumter,Lantana,719900,3,2,1978,"2 Car, plus Golf Car Garage",,28.8787323,-81.97456668,A,P,,252147
 L28.22,3219 BURNS DR,The Village of Pine Ridge,Lake,Lantana,899621,3,2,2179,"2 Car, plus Golf Car Garage",Swimming Pool,28.8550018,-81.93641174,A,P,Q7HFyu_2P8I,252149
-S129.119,560 DEVONSHIRE WAY,The Village of Amelia,Sumter,Lantana,859000,3,2,2195,"2 Car, plus Golf Car Garage",,28.88084107,-81.96267598,A,P,,252243
 S109.1,1464 DUNCAN DR,The Village of Virginia Trace,Sumter,Lantana,497700,3,2,2000,2 Car Garage,,28.89780594,-81.9728392,A,P,,252331
 S89V.43,1287 MIZELL AVE,The Village of Hawkins,Sumter,Haven,261000,2,2,966,,,28.79038084,-81.98294986,A,P,,251855
 S168V.43,1332 ROSENSWEIG AVE,The Village of LaGrange,Sumter,Haven,269985,2,2,987,"1 Car, plus Golf Car Garage",,28.77147331,-81.98371235,A,P,,252323
@@ -304,7 +299,7 @@ S203.21,3725 FIR ST,The Village of Dunedin,Sumter,Seabreeze,398500,3,2,1521,2 Ca
 S59V.50,6306 FLAXMAYER RD,The Village of Citrus Grove,Sumter,At Ease,347000,3,2,1465,2 Car Garage,,28.78017724,-81.95613824,A,P,,251793
 M53.80,17640 SE 86TH BRIARCLIFFE CT,The Village of Springdale,Marion,Natchez,629000,3,2,2293,3 + Car Garage,,28.96572722,-82.00954985,A,P,1MlRF3Zj02E,249505
 M53.110,17574 SE 88TH COVINGTON CIR,The Village of Springdale,Marion,Natchez,799000,3,2,2293,3 Car Garage>..<3 + Car Garage,,28.96469605,-82.00842498,A,P,,250474
-S72.10,1848 HARTFORD PATH,The Village of Bridgeport at Lake Miona,Sumter,Natchez,1075000,3,2.5,2270,3 Car Garage,Swimming Pool,28.91097165,-81.99898456,A,P,,251295
+S72.10,1848 HARTFORD PATH,The Village of Bridgeport at Lake Miona,Sumter,Natchez,999900,3,2.5,2270,3 Car Garage,Swimming Pool,28.91097165,-81.99898456,A,P,,251295
 S188.48,716 PASTURE ST,The Village of Charlotte,Sumter,Natchez,859900,3,2,2509,3 Car Garage,,28.84635825,-81.96722575,A,P,,251780
 S188.44,750 PASTURE ST,The Village of Charlotte,Sumter,Natchez,899117,3,2,2602,3 Car Garage,,28.84616485,-81.96842613,A,P,ghgdYaswDdw,251934
 S207.73,2995 BONIFAY PATH,The Village of Fernandina at MacClenny,Sumter,Natchez,959000,3,2,2519,"2 Car, plus Golf Car Garage",,28.86080369,-81.97932177,A,P,8oPllAcwopE,252213
@@ -312,7 +307,7 @@ S640.3,1505 WRESH WAY,The Village of Glenbrook,Sumter,Clayton,559000,3,2.5,2264,
 L36.75,3177 WEBSTER WAY,The Village of Pine Ridge,Lake,Lily,599000,3,2,1926,3 Car Garage,,28.85630094,-81.94583131,A,P,,250916
 S169.20,1667 PENNECAMP DR,The Village of Pennecamp,Sumter,Lily,765000,3,2,2008,2 Car Garage,,28.89124682,-82.01118304,A,P,,251507
 S44V.41,4758 GOLD PL,The Village of Chitty Chatty,Sumter,Lily,659900,3,2,1923,"2 Car, plus Golf Car Garage",,28.81735634,-81.9739329,A,P,G59m_aUyx9g,251728
-S163.110,1998 KNOTTY PINE TER,The Village of Buttonwood,Sumter,Lily,499000,3,2,1939,"2 Car, plus Golf Car Garage",,28.88481778,-82.00855926,A,P,,252027
+S163.110,1998 KNOTTY PINE TER,The Village of Buttonwood,Sumter,Lily,479800,3,2,1939,"2 Car, plus Golf Car Garage",,28.88481778,-82.00855926,A,P,,252027
 S148.84,2324 MIDNIGHT PASS CT,The Village of St. Charles,Sumter,Lily,529900,3,2,1961,2 Car Garage,,28.87695069,-81.99460608,A,P,Ths7LSGe8e8,252076
 S142.3,1159 WESTMORELAND LOOP,The Village of Duval,Sumter,Lily,447711,3,2,1939,2 Car Garage,,28.8726822,-81.97952039,A,P,,252150
 S102V.33,4617 CYNTHIA ST,The Village of St. Johns,Sumter,Laurel Oak-10,899000,3,2,2446,"2 Car, plus Golf Car Garage",Swimming Pool,28.82116402,-82.01629447,A,P,kDHafDhwCUA,251011
@@ -321,6 +316,7 @@ S245V.30,7185 WILKINS RUN,The Village of Waters Edge,Sumter,Eagle,558900,3,2,167
 S170.68,2596 BUTTONWOOD RUN,The Village of Buttonwood,Sumter,About Time,303750,2,2,1156,"1 Car, plus Golf Car Garage",,28.88962799,-82.01980226,A,P,,251046
 S35.78,3243 MANSFIELD ST,The Village of Polo Ridge,Sumter,About Time,279711,2,2,1156,"1 Car, plus Golf Car Garage",,28.93091054,-82.00917612,A,P,,251130
 S170.81,1826 CHANCEY WAY,The Village of Buttonwood,Sumter,About Time,299000,2,2,1130,2 Car Garage,,28.88902734,-82.01951753,A,P,,251367
+S131.153,2113 KERWOOD LOOP,The Village of Amelia,Sumter,About Time,315000,2,2,1135,,,28.88056077,-81.95974363,A,P,,252393
 M227.33,17145 SE 76TH BOXBURY CT,The Village of Calumet Grove,Marion,Marathon,273987,2,2,1168,"1 Car, plus Golf Car Garage",,28.97330705,-82.02598213,A,P,,251475
 S236.59,2470 KENMORE LN,The Village of Belvedere,Sumter,Marathon,334900,2,2,1118,"1 Car, plus Golf Car Garage",,28.92316566,-82.01561839,A,P,,251772
 S671.26,1693 MOUTTRIE TER,The Village of Sabal Chase,Sumter,Marathon,324000,2,2,1158,"1 Car, plus Golf Car Garage",,28.89255409,-81.97355878,A,P,c0sZA03dLrY,251976
@@ -337,7 +333,7 @@ L30.60,3291 IIAMS CT,The Village of Pine Hills,Lake,Bayberry,479000,3,3,1892,"2 
 S1M.96,7506 DANFORD PL,Middleton - Family Neighborhood,Sumter,Go Fish,339500,3,2,1478,"2 Car, plus Golf Car Garage",,28.75193834,-82.01686116,A,P,,251365
 S75.49,669 RALEIGH LN,The Village of Bonnybrook,Sumter,Maple,399900,3,2,1574,2 Car Garage,,28.91705606,-82.00806331,A,P,,252025
 S171V.20,1486 PRATT PATH,The Village of Oak Hollow,Sumter,Raleigh,519000,3,2,1497,2 Car Garage,,28.77399821,-81.98774304,A,P,,251950
-S171V.29,1516 PRATT PATH,The Village of Oak Hollow,Sumter,Raleigh,422000,3,2,1497,2 Car Garage,,28.77373085,-81.98896168,A,P,,252176
+S171V.29,1516 PRATT PATH,The Village of Oak Hollow,Sumter,Raleigh,414900,3,2,1497,2 Car Garage,,28.77373085,-81.98896168,A,P,,252176
 S733.9,1950 RHETT RD,The Village of Linden,Sumter,Ruby,289000,2,2,1148,"1 Car, plus Golf Car Garage",,28.79378663,-82.00162142,A,P,,251172
 S186V.33,1990 HILFIKER AVE,The Village of Well Point,Sumter,Ruby,299900,2,2,1170,"1 Car, plus Golf Car Garage",,28.77809556,-82.00241922,A,P,,251497
 S121V.13,4524 BYRD LN,The Village of DeLuna,Sumter,Ruby,297000,2,2,1148,"1 Car, plus Golf Car Garage",,28.82313375,-82.03759171,A,P,,251540
@@ -387,9 +383,9 @@ L11.2844,1615 CHERRY HILL RD,The Village of Country Club Hills,Lake,Daytona,2250
 L14.4705,1144 DEL TORO DR,The Village Del Mar,Lake,Daytona,269900,2,2,1040,,,28.93200972,-81.9502573,A,P,,252315
 S124V.12,4529 SAMANTHA CT,The Village of DeLuna,Sumter,Livingston,634900,3,2.5,2119,"2 Car, plus Golf Car Garage",,28.82324437,-82.03944349,A,P,,251945
 S41.272,3566 RESTON DR,The Village of Belle Aire,Sumter,Maverick III,299999,3,2,1315,"1 Car, plus Golf Car Garage",,28.95897421,-82.01559035,A,P,,252072
-S38.54,3276 MUNDELEIN PL,The Village of Glenbrook,Sumter,Royal Palm,409000,3,2,1995,2 Car Garage,,28.94875433,-82.0093328,A,P,,251770
+S38.54,3276 MUNDELEIN PL,The Village of Glenbrook,Sumter,Royal Palm,399000,3,2,1995,2 Car Garage,,28.94875433,-82.0093328,A,P,,251770
 S215V.28,1715 MCMURTRIE LOOP,The Village of Moultrie Creek,Sumter,Shearwater,899900,3,2,2039,"2 Car, plus Golf Car Garage",,28.75102567,-81.99350649,A,P,,251859
-S118V.9,3192 JACQUELINE WAY,The Village of DeLuna,Sumter,Gardenia,685000,3,2,1956,"2 Car, plus Golf Car Garage",,28.82750089,-82.03510271,A,P,,250270
+S118V.9,3192 JACQUELINE WAY,The Village of DeLuna,Sumter,Gardenia,679900,3,2,1956,"2 Car, plus Golf Car Garage",,28.82750089,-82.03510271,A,P,,250270
 S106.106,944 GOOSE CRK,The Village of Virginia Trace,Sumter,Gardenia,475000,3,2,2179,2 Car Garage,,28.90172522,-81.97424624,A,P,,250549
 S141.118,1293 EUREKA MILL RUN,The Village of Bonita,Sumter,Gardenia,699000,3,2,2030,2 Car Garage,,28.87924527,-81.9828603,A,P,,251264
 S157.103,2059 DUNSTER CT,The Village of Buttonwood,Sumter,Gardenia,529000,3,2,1887,"2 Car, plus Golf Car Garage",,28.88351184,-82.00578267,A,P,KIcNrtr076Y,251559
@@ -428,14 +424,11 @@ S601.38,1613 NAVIDAD ST,The Village Alhambra,Sumter,Colony,310000,2,2,1121,"1 Ca
 S654.17,2039 THURMOND AVE,The Village of Liberty Park,Sumter,Colony,299502,2,2,1156,"1 Car, plus Golf Car Garage",,28.88388746,-81.98122391,A,P,,251331
 S810.13,2499 BRECKENRIDGE CT,The Village of Buttonwood,Sumter,Colony,279700,2,2,1156,"1 Car, plus Golf Car Garage",,28.8901336,-82.01637796,A,P,Ds7qMwGUzck,251582
 S662.29,1639 ALLENDALE PL,The Village of Liberty Park,Sumter,Colony,279000,2,2,1156,"1 Car, plus Golf Car Garage",,28.87798258,-81.99288124,A,P,9iOnt0IFwpw,251862
-S601.48,1608 DURAN DR,The Village Alhambra,Sumter,Colony,285316,2,2,1121,"1 Car, plus Golf Car Garage",,28.95282456,-81.98749631,A,P,,251883
 S682.37,2338 PINE RIDGE ST,The Village of Tall Trees,Sumter,Colony,279900,2,2,1156,"1 Car, plus Golf Car Garage",,28.9236581,-82.01214656,A,P,,251953
-S633.67,3657 AMELIA AVE,The Village of Summerhill,Sumter,Colony,264000,2,2,1156,,,28.93291075,-82.01434088,A,P,,252016
 M217.81,17384 SE 82ND PECAN TER,The Village of Piedmont,Marion,Colony,249900,2,2,1183,,,28.96886185,-82.01596132,A,P,,252058
 S652.41,2424 SOUTHERN OAK ST,The Village of Lynnhaven,Sumter,Colony,285000,2,2,1156,"1 Car, plus Golf Car Garage",,28.91055906,-82.01416742,A,P,,252096
 S654.56,1991 JOHNSON CT,The Village of Liberty Park,Sumter,Colony,309000,2,2,1156,"1 Car, plus Golf Car Garage",,28.88487036,-81.98130257,A,P,,252211
 M213.54,17385 SE 93RD VINE AVE,The Village of Springdale,Marion,Colony,245000,2,2,1172,"1 Car, plus Golf Car Garage",,28.96881904,-81.99864081,A,P,,252235
-M217.7,17319 SE 82ND PECAN TER,The Village of Piedmont,Marion,Colony,245000,2,2,1186,"1 Car, plus Golf Car Garage",,28.96981761,-82.01616478,A,P,,252254
 S964.1,2121 NEW HAVEN LN,The Village of Hillsborough,Sumter,Colony,314700,2,2,1156,"1 Car, plus Golf Car Garage",,28.84297797,-82.00603615,A,P,,252272
 S664.52,1265 CHESNEE PL,The Village of Caroline,Sumter,Colony,299000,2,2,1156,"1 Car, plus Golf Car Garage",,28.90283861,-81.95785811,A,P,,252358
 S625.38,3147 MERRIT LN,The Village of Fenney,Sumter,Belmore,389500,3,2,1611,2 Car Garage,,28.78926465,-82.0344655,A,P,HfsIuk_q5B8,251113
@@ -447,6 +440,7 @@ S1M.61,7431 PRIDDY WAY,Middleton - Family Neighborhood,Sumter,Four Square,419000
 S110V.103,2874 OSBORNE ST,The Village of Richmond,Sumter,Sequoia,459900,3,2,1535,"2 Car, plus Golf Car Garage",,28.83247886,-82.02673187,A,P,,251377
 S104V.15,4354 STONY RUN,The Village of Richmond,Sumter,Sequoia,850000,3,2,1535,"2 Car, plus Golf Car Garage",Swimming Pool,28.82781849,-82.01846368,A,P,,252226
 S948.2,3108 BLYTHILL LN,The Village of Sanibel,Sumter,Carrabelle,319800,2,2,1152,"1 Car, plus Golf Car Garage",,28.85833072,-81.97093215,A,P,,252247
+S741.5,4907 BROCK CT,The Village of Chitty Chatty,Sumter,Carrabelle,350000,2,2,1290,2 Car Garage,,28.81410434,-81.97281822,A,P,,252400
 L3.238,832 SILVER OAK AVE,The Village of Silver Lake,Lake,Manufactured Home,199000,2,2,1567,,,28.94640634,-81.94130407,A,P,,249719
 L5.662,715 JASON DR,The Village of Silver Lake,Lake,Manufactured Home,189900,2,2,960,,,28.94123419,-81.93897667,A,P,,250691
 L6.925,536 JASON DR,The Village of Silver Lake,Lake,Manufactured Home,179900,2,2,960,,,28.9408613,-81.93363081,A,P,,250767
@@ -472,19 +466,17 @@ L3.235,838 SILVER OAK AVE,The Village of Silver Lake,Lake,Manufactured Home,1375
 L7.1268,1111 LINTZ LN,The Village of Country Club Hills,Lake,Manufactured Home,218000,2,2,1092,,,28.95589198,-81.95129404,A,P,,252139
 L8.1923,820 HIBISCUS DR,The Village of Country Club Hills,Lake,Manufactured Home,179900,2,2,1088,,,28.95946053,-81.94129513,A,P,,252246
 L8.1609,1619 MAGNOLIA AVE,The Village of Country Club Hills,Lake,Manufactured Home,252600,2,2,1332,,,28.95379311,-81.94599457,A,P,wv29BzZ1_qw,252264
+L8.1775,806 CAMELIA CT,The Village of Country Club Hills,Lake,Manufactured Home,139900,2,2,1040,,,28.95885208,-81.93921109,A,P,,252307
 L13.3429,1143 PARADISE DR,The Village of Country Club Hills,Lake,Manufactured Home,229900,2,2,1332,,,28.95228741,-81.95370134,A,P,,252318
 S42V.62,5930 BALDESCHWIELER WAY,The Village of Monarch Grove,Sumter,Sassafras,379000,3,2,1419,2 Car Garage,,28.78917584,-81.9986239,A,P,,251023
 L76V.16,830 RIVER OAKS CIR,The Village of Dabney,Lake,Sassafras,344000,3,2,1439,2 Car Garage,,28.7517024,-81.9203398,A,P,,251189
 S112V.70,2781 NAVY HILL CIR,The Village of Richmond,Sumter,Sassafras,415000,3,2,1419,2 Car Garage,,28.83569978,-82.02429155,A,P,,252285
 S180.153,3380 BELCHERRY LOOP,The Village of Charlotte,Sumter,Sand Dollar,334900,2,2,1242,"1 Car, plus Golf Car Garage",,28.85350055,-81.96423462,A,P,,251894
-S197.73,771 FENWICK LOOP,The Village of Sanibel,Sumter,Sand Dollar,332900,2,2,1275,2 Car Garage,,28.85703774,-81.97014206,A,P,,251928
-L46V.52,1743 PHIFER PL,The Village of Newell,Lake,Opal,319000,2,2,1227,"1 Car, plus Golf Car Garage",,28.77128481,-81.94418623,A,P,,251839
-S212V.17,7614 COUSINO CT,The Village of Moultrie Creek,Sumter,Opal,309000,2,2,1256,"1 Car, plus Golf Car Garage",,28.74790426,-81.9990838,A,P,gt0SmRgGWmw,252083
+L46V.52,1743 PHIFER PL,The Village of Newell,Lake,Opal,309000,2,2,1227,"1 Car, plus Golf Car Garage",,28.77128481,-81.94418623,A,P,,251839
 L42V.51,6466 ECOFF PL,The Village of Newell,Lake,Opal,319500,2,2,1227,"1 Car, plus Golf Car Garage",,28.7761262,-81.94922898,A,P,ceVfRi83gbk,252111
 S181V.13,1581 SULIK PL,The Village of Oak Hollow,Sumter,Opal,297000,2,2,1256,"1 Car, plus Golf Car Garage",,28.77439566,-81.99116999,A,P,,252167
 S160V.18,6388 EDENFIELD RUN,The Village of Edenfield,Sumter,Sanderling-C,1645000,4,3,2352,"2 Car, plus Golf Car Garage",Swimming Pool,28.77789424,-81.97922738,A,P,,252155
 S160V.17,6392 EDENFIELD RUN,The Village of Edenfield,Sumter,Sanderling-C,1795000,4,3,2352,"2 Car, plus Golf Car Garage",Swimming Pool,28.77770487,-81.97926672,A,P,,252381
-S189.61,3795 NOTTINGHAM LOOP,Osceola Hills at Soaring Eagle Preserve,Sumter,Aspen,559000,3,2,2004,"2 Car, plus Golf Car Garage",,28.84064756,-81.96795626,A,P,ab6DlDoU510,251275
 L29.100,668 KAUSKA WAY,The Village of Pine Hills,Lake,Aspen,525000,3,2,1935,"2 Car, plus Golf Car Garage",,28.85269138,-81.93575862,A,P,fbvCvJ1sQzg,251873
 S110V.3,4174 BURGESS DR,The Village of Richmond,Sumter,Aspen,874900,3,2,1910,3 Car Garage,Swimming Pool,28.8298785,-82.02884872,A,P,,252301
 L56V.76,6948 WENDY WAY,The Village of Lake Denham,Lake,Bluebird,405000,3,2,1711,2 Car Garage,,28.76381532,-81.9441233,A,P,,251848
@@ -508,7 +500,6 @@ L75V.21,7410 RAVINE RD,The Village of Dabney,Lake,Emerald,289000,3,2,1440,"1 Car
 S235V.30,1232 SEAN CURRAN COURT,The Village of Waters Edge,Sumter,Emerald,339000,2,2,1295,"1 Car, plus Golf Car Garage",,28.75205691,-81.98130287,A,P,,251833
 L62V.15,1589 OPHELIA LN,The Village of Lake Denham,Lake,Emerald,319500,2,2,1280,"1 Car, plus Golf Car Garage",,28.75895808,-81.94000646,A,P,H0jpm8pbNFI,251893
 S725.33,2431 SOPER ST,The Village of Marsh Bend,Sumter,Emerald,349000,3,2,1426,"1 Car, plus Golf Car Garage",,28.80116289,-82.01475652,A,P,,252115
-S615.32,5641 MOON FLOWER PL,The Village of Fenney,Sumter,Emerald,339000,2,2,1362,"1 Car, plus Golf Car Garage",,28.79642112,-82.03002034,A,P,,252282
 L84V.55,7135 LAKE DENHAM DR,The Village of Dabney,Lake,Avalon,1690000,4,3,2719,3 + Car Garage,Swimming Pool,28.75953128,-81.91101815,A,P,haIItkBkmD0,250864
 L84V.96,7095 JENNINGS CT,The Village of Dabney,Lake,St. Charles,1349000,3,3,3032,3 Car Garage,Swimming Pool,28.7603364,-81.91317715,A,P,MlhVjjSCCQg,252198
 S966.158,2430 TOLLESON TRL,The Village of Collier at Antrim Dells,Sumter,Avondale,569000,3,2,1770,2 Car Garage,,28.83984147,-82.01448323,A,P,8pA7hbS58hw,250452
@@ -538,8 +529,9 @@ S970.35,3439 ALLISON PL,The Village of Labelle,Sumter,Charlotte,399800,3,2,1416,
 S218V.32,7726 SYDNEY CT,The Village of Shady Brook,Sumter,Charlotte,455000,3,2,1497,2 Car Garage,,28.745215,-81.98760936,A,P,,251724
 S822.27,2228 BENHOGAN PL,The Village of Tamarind Grove,Sumter,Charlotte,581000,3,2,1416,"1 Car, plus Golf Car Garage",Swimming Pool,28.87546547,-82.00897677,A,P,,251789
 S973.44,2972 BEADLE PLACE,The Village of Collier at Atwood Bungalows,Sumter,Charlotte,499800,3,2,1484,2 Car Garage,,28.84642759,-82.02947389,A,P,fKMka0o_NDQ,251982
-S719.73,2150 LOCKLIN LN,The Village of McClure,Sumter,Charlotte,344900,3,2,1484,2 Car Garage,,28.79532194,-82.00685696,A,P,,252085
+S719.73,2150 LOCKLIN LN,The Village of McClure,Sumter,Charlotte,344900,3,2,1484,2 Car Garage,,28.79532194,-82.00685696,A,P,Jlfo01R2YJE,252085
 S963.49,2150 ANTILLES CT,The Village of Collier,Sumter,Charlotte,385295,3,2,1416,"1 Car, plus Golf Car Garage",,28.84868461,-82.00677553,A,P,BaeNQYvA0Eo,252304
+S218V.35,7714 SYDNEY CT,The Village of Shady Brook,Sumter,Charlotte,585000,3,2,1497,2 Car Garage,Swimming Pool,28.74562662,-81.98763544,A,P,,252339
 S967.58,2080 ABER LN,The Village of Hillsborough,Sumter,Charlotte,425000,3,2,1416,"1 Car, plus Golf Car Garage",,28.84770465,-82.0047559,A,P,EeOotpujS9c,252347
 S165V.26,6676 ROBINETTE RUN,The Village of LaGrange,Sumter,Starling-C,1095000,3,2,1993,"2 Car, plus Golf Car Garage",,28.77045249,-81.98028978,A,P,,252039
 S833.380,11367 LAUFERSKY LANE,Oxford Oaks - Family Neighborhood,Sumter,Citrus-OO,325000,3,2,1576,2 Car Garage,,28.92211832,-82.04106828,A,P,,252116
@@ -552,9 +544,8 @@ S186V.9,1987 LOGSDON LN,The Village of Well Point,Sumter,Moonstone,312000,2,2,13
 L46V.34,6694 SERWATT ST,The Village of Newell,Lake,Moonstone,294900,2,2,1300,,,28.77065298,-81.94538693,A,P,,251949
 S715.59,2640 DARTFORD TER,The Village of Hadley,Sumter,Woodlawn,329555,2,2,1132,"1 Car, plus Golf Car Garage",,28.86939951,-81.95397296,A,P,fBnb7fkDj2A,251409
 S157V.7,6248 CUPPELS PL,The Village of Edenfield,Sumter,Dove-C,889000,3,3,2162,"2 Car, plus Golf Car Garage",Swimming Pool,28.7814475,-81.98143794,A,P,,252086
-S232V.53,1286 SAMANTHA SCOTT TRL,The Village of Waters Edge,Sumter,Dove-C,484900,3,3,1924,"2 Car, plus Golf Car Garage",,28.75072722,-81.98256551,A,P,,252181
 L53V.1,6635 MARY LOOP,The Village of Newell,Lake,Anchor-V,389000,3,2,1542,2 Car Garage,,28.77095124,-81.95133904,A,P,,252123
-S200V.124,1652 MEERA WAY,The Village of Lakeview,Sumter,Pelican-C,647711,3,2,1968,"2 Car, plus Golf Car Garage",,28.76058316,-81.99106171,A,P,,252009
+S200V.124,1652 MEERA WAY,The Village of Lakeview,Sumter,Pelican-C,627711,3,2,1968,"2 Car, plus Golf Car Garage",,28.76058316,-81.99106171,A,P,,252009
 S236V.26,7477 SAVANNA DR,The Village of Waters Edge,Sumter,Paradise Found,309900,2,2,1134,"1 Car, plus Golf Car Garage",,28.75129508,-81.98251836,A,P,,250870
 L72V.8,959 VERONICA CT,The Village of Lake Denham,Lake,Paradise Found,299999,2,2,1138,"1 Car, plus Golf Car Garage",,28.75665636,-81.92239918,A,P,,251251
 L81.65,1110 ENCINO LN,The Village Del Mar,Lake,San Pedro,359900,2,2,1543,2 Car Garage,,28.93654497,-81.95109409,A,P,,252124
@@ -597,6 +588,7 @@ S7.52,1053 SOLEDAD WAY,The Village Hacienda,Sumter,Vera Cruz,495000,3,2,2090,2 C
 S242V.16,7230 CHERYL COOPER TRL,The Village of Waters Edge,Sumter,Osprey-C,960000,3,2.5,2226,"2 Car, plus Golf Car Garage",Swimming Pool,28.75795229,-81.98609108,A,P,0-7V1YSfjVo,251255
 S245V.8,7240 WILKINS RUN,The Village of Waters Edge,Sumter,Osprey-C,1080000,3,2.5,2160,3 + Car Garage,,28.7578848,-81.98392243,A,P,k9UhApyUanQ,251442
 S833.54,3104 CARTER PATH,Oxford Oaks - Family Neighborhood,Sumter,Ponderosa Pine-OO,399999,4,2,1978,3 Car Garage,,28.91913607,-82.05104982,A,P,,252184
+S243V.42,7585 NORMAN RUN,The Village of Shady Brook,Sumter,Mockingbird-F,459727,3,2,1959,"2 Car, plus Golf Car Garage",,28.75297433,-81.98677669,A,P,,252398
 S190.49,984 IRON OAK WAY,Osceola Hills at Soaring Eagle Preserve,Sumter,Kings Bay,1795000,4,3.5,4823,3 Car Garage,,28.83542563,-81.96786998,A,P,,251284
 L73V.79,856 DONELIN CIR,The Village of Dabney,Lake,Sunflower,599900,3,2,1969,"2 Car, plus Golf Car Garage",Swimming Pool,28.75728982,-81.91883163,A,P,,251126
 S210V.64,1850 MCMURTRIE LOOP,The Village of Moultrie Creek,Sumter,Sunflower,597500,3,2,1966,"2 Car, plus Golf Car Garage",Swimming Pool,28.75019553,-81.99680051,A,P,,251200
