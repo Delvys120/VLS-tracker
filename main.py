@@ -40,6 +40,10 @@ LISTING_COLUMNS = [
     "YouTubeVideoId", "VLSNumber",
 ]
 
+# VLS ListingStatus codes for homes under contract (left out of the
+# possible expireds/solds list). "P" = Pending.
+PENDING_STATUSES = {"P"}
+
 
 # ─────────────────────────────────────────────
 # Helpers
@@ -252,8 +256,9 @@ def main():
     # ── 6. Detect listings that left the active pre-owned list ───────────
     # Two kinds:
     #   • Off market: gone from the VLS site entirely (likely sold, expired or withdrawn)
-    #   • Status changed: still on the VLS site but no longer Active (for example
-    #     pending or sold) — the new status code from the site is shown as-is.
+    #   • Status changed: still on the VLS site but no longer Active or Pending
+    #     (for example sold) — the new status code from the site is shown as-is.
+    #   Homes that went pending are left out.
     removed_filename = f'VLS_removed_{today}.csv'
     removed_full_path = os.path.join(folder_path, removed_filename)
     removed_df = pd.DataFrame(columns=LISTING_COLUMNS + ['Change', 'NewStatus', 'NewSaleType'])
@@ -277,6 +282,13 @@ def main():
         removed_df['Change'] = changes
         removed_df['NewStatus'] = new_status
         removed_df['NewSaleType'] = new_saletype
+
+        # Leave out homes that went pending: they are under contract, not expired
+        # or sold yet, so they don't belong in the possible expireds/solds list.
+        is_pending = removed_df['NewStatus'].isin(PENDING_STATUSES)
+        pending_count = int(is_pending.sum())
+        removed_df = removed_df[~is_pending].copy()
+        print(f"[⏳] Left out {pending_count} listing(s) that went pending")
 
     off_market_df = removed_df[removed_df['Change'].str.startswith('Off market')] if not removed_df.empty else removed_df
     status_changed_df = removed_df[~removed_df.index.isin(off_market_df.index)] if not removed_df.empty else removed_df
@@ -409,13 +421,13 @@ def main():
             f"Gone from the VLS site since the last report.\n"
             f"{'─' * 134}\n"
             f"{build_removed_table(off_market_df)}\n"
-            f"STATUS CHANGED — POSSIBLE PENDING / SOLD ({status_changed_count})\n"
-            f"Still on the VLS site, but no longer Active.\n"
+            f"STATUS CHANGED — POSSIBLE SOLD ({status_changed_count})\n"
+            f"Still on the VLS site, but no longer Active (pendings left out).\n"
             f"{'─' * 134}\n"
             f"{build_removed_table(status_changed_df)}\n"
             f"─────────────────────────────\n"
             f"Attachments:\n"
-            f"  • {removed_filename} — every listing that left the active list, with owner names\n"
+            f"  • {removed_filename} — every listing that left the active list (pendings left out), with owner names\n"
             f"  • {aged_filename} — listings active 150+ days, with current price and owner names\n"
         )
 
