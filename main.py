@@ -24,7 +24,9 @@ folder_path = os.path.join(os.path.dirname(__file__), 'data')
 os.makedirs(folder_path, exist_ok=True)
 
 tracking_file = os.path.join(folder_path, 'listing_first_seen.csv')
-owner_lookup_file = os.path.join(folder_path, 'owner_lookup.csv')
+owner_lookup_file = os.path.join(folder_path, 'owner_lookup.csv.gz')
+if not os.path.exists(owner_lookup_file):  # older uncompressed name
+    owner_lookup_file = os.path.join(folder_path, 'owner_lookup.csv')
 
 SNAPSHOT_PATTERN = re.compile(r"^VLS_(\d{4}-\d{2}-\d{2})\.csv$")
 
@@ -76,7 +78,7 @@ def normalize_address(addr):
 
 def load_owner_lookup():
     if not os.path.exists(owner_lookup_file):
-        print("[⚠️] owner_lookup.csv not found. Run update_owner_lookup.py first.")
+        print("[⚠️] owner lookup file not found. Run update_owner_lookup.py first.")
         print("     Owner names will NOT be added this run.")
         return {}
 

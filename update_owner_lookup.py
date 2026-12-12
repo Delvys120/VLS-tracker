@@ -3,7 +3,8 @@ update_owner_lookup.py
 ─────────────────────────────────────────────────────────────────────────────
 Weekly script that downloads the Florida Department of Revenue NAL (Name-
 Address-Legal) property roll files for Sumter, Lake, and Marion counties,
-then builds a single lookup CSV: data/owner_lookup.csv
+then builds a single compressed lookup file: data/owner_lookup.csv.gz
+(compressed so it stays well under GitHub's 100 MB file limit)
 
 This file is then used by main.py to automatically add owner names to any
 removed/sold listings — no manual county website lookups needed.
@@ -22,7 +23,7 @@ from datetime import datetime
 # ── Paths ──────────────────────────────────────────────────────────────────
 folder_path = os.path.join(os.path.dirname(__file__), 'data')
 os.makedirs(folder_path, exist_ok=True)
-LOOKUP_FILE = os.path.join(folder_path, 'owner_lookup.csv')
+LOOKUP_FILE = os.path.join(folder_path, 'owner_lookup.csv.gz')
 
 # ── Florida DOR NAL file URL pattern ──────────────────────────────────────
 # Files are named: "{County} {##} Final NAL {YEAR}.zip"
@@ -36,17 +37,21 @@ LOOKUP_FILE = os.path.join(folder_path, 'owner_lookup.csv')
 
 CURRENT_YEAR = datetime.now().year
 
-# If today is before ~November (final rolls aren't posted yet), use last year.
-# Final NAL rolls are posted October-December each year.
-if datetime.now().month < 11:
-    NAL_YEAR = CURRENT_YEAR - 1
-else:
-    NAL_YEAR = CURRENT_YEAR
+# The DOR site keeps ONLY the most current version of each roll type, so a
+# previous year's Final roll is usually gone once the new one is posted.
+# Try, in order: this year's Final roll, this year's Preliminary roll (posted
+# around July), then last year's Final roll.
+ROLL_CANDIDATES = [
+    (CURRENT_YEAR,     "F", "Final"),
+    (CURRENT_YEAR,     "P", "Preliminary"),
+    (CURRENT_YEAR - 1, "F", "Final"),
+]
+NAL_YEAR = CURRENT_YEAR  # kept for the log line in main()
 
 BASE_URL = (
     "https://floridarevenue.com/property/dataportal/Documents/"
-    "PTO%20Data%20Portal/Tax%20Roll%20Data%20Files/NAL/{year}F/"
-    "{county_name}%20{county_code}%20Final%20NAL%20{year}.zip"
+    "PTO%20Data%20Portal/Tax%20Roll%20Data%20Files/NAL/{year}{code}/"
+    "{county_name}%20{county_code}%20{kind}%20NAL%20{year}.zip"
 )
 
 COUNTIES = [
@@ -76,30 +81,29 @@ KEEP_COLS = [
 ]
 
 
-def download_and_parse_nal(county_name, county_code, year):
+def download_and_parse_nal(county_name, county_code):
     """Download a county NAL zip, extract the CSV, return a DataFrame."""
-    url = BASE_URL.format(
-        year=year,
-        county_name=county_name,
-        county_code=county_code
-    )
-    print(f"  [⬇️] Downloading {county_name} County NAL {year}...")
-    print(f"       URL: {url}")
-
-    try:
-        resp = requests.get(url, timeout=120)
-        resp.raise_for_status()
-    except requests.exceptions.HTTPError as e:
-        print(f"  [⚠️] HTTP error for {county_name}: {e}")
-        print(f"       The {year} final roll may not be posted yet. Trying {year - 1}...")
-        fallback_url = BASE_URL.format(
-            year=year - 1,
-            county_name=county_name,
-            county_code=county_code
+    resp = None
+    for roll_year, code, kind in ROLL_CANDIDATES:
+        url = BASE_URL.format(
+            year=roll_year, code=code, kind=kind.replace(" ", "%20"),
+            county_name=county_name, county_code=county_code,
         )
-        resp = requests.get(fallback_url, timeout=120)
-        resp.raise_for_status()
-        print(f"  [✅] Fallback to {year - 1} succeeded.")
+        print(f"  [⬇️] Trying {county_name} County {kind} NAL {roll_year}...")
+        print(f"       URL: {url}")
+        try:
+            r = requests.get(url, timeout=180)
+            r.raise_for_status()
+            resp = r
+            print(f"  [✅] Found {kind} {roll_year} roll for {county_name}.")
+            break
+        except requests.exceptions.RequestException as e:
+            print(f"  [⚠️] Not available: {e}")
+    if resp is None:
+        raise RuntimeError(
+            f"No NAL roll found for {county_name}. The file names on the DOR site "
+            f"may have changed; check the NAL folder in the PTO Data Portal."
+        )
 
     # The zip contains one CSV file
     with zipfile.ZipFile(io.BytesIO(resp.content)) as z:
@@ -158,13 +162,13 @@ def build_lookup(dfs):
 
 
 def main():
-    print(f"[▶️] Owner lookup update started — targeting NAL year: {NAL_YEAR}")
+    print(f"[▶️] Owner lookup update started — newest roll first, starting with {NAL_YEAR}")
     print(f"[📅] Run date: {datetime.now().strftime('%Y-%m-%d %H:%M')}\n")
 
     dfs = []
     for county in COUNTIES:
         try:
-            df = download_and_parse_nal(county['name'], county['code'], NAL_YEAR)
+            df = download_and_parse_nal(county['name'], county['code'])
             dfs.append(df)
         except Exception as e:
             print(f"  [❌] Failed to load {county['name']} County: {e}")
@@ -172,11 +176,11 @@ def main():
 
     if not dfs:
         print("[❌] No county data loaded. Exiting without saving.")
-        return
+        raise SystemExit(1)  # shows as a failed step (the daily report still runs)
 
     lookup = build_lookup(dfs)
-    lookup.to_csv(LOOKUP_FILE, index=False, encoding='utf-8-sig')
-    print(f"[💾] Saved owner_lookup.csv → {len(lookup):,} parcels")
+    lookup.to_csv(LOOKUP_FILE, index=False, encoding='utf-8-sig', compression='gzip')
+    print(f"[💾] Saved owner_lookup.csv.gz → {len(lookup):,} parcels")
     print(f"[✅] Done. main.py will use this file for owner name lookups.")
 
 
