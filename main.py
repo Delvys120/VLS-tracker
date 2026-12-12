@@ -24,7 +24,9 @@ folder_path = os.path.join(os.path.dirname(__file__), 'data')
 os.makedirs(folder_path, exist_ok=True)
 
 tracking_file = os.path.join(folder_path, 'listing_first_seen.csv')
-owner_lookup_file = os.path.join(folder_path, 'owner_lookup.csv')
+owner_lookup_file = os.path.join(folder_path, 'owner_lookup.csv.gz')
+if not os.path.exists(owner_lookup_file):  # older uncompressed name
+    owner_lookup_file = os.path.join(folder_path, 'owner_lookup.csv')
 
 SNAPSHOT_PATTERN = re.compile(r"^VLS_(\d{4}-\d{2}-\d{2})\.csv$")
 
@@ -59,12 +61,6 @@ def find_latest_snapshot(folder, today_str):
     return latest_file, latest_date
 
 
-def check_removed_listings_against_vls(removed_df, all_homes):
-    """Confirm listings are truly gone from the full API (not just filtered out)."""
-    all_ulikeys = {home.get("ULIKey") for home in all_homes}
-    return removed_df[~removed_df['ULIKey'].isin(all_ulikeys)]
-
-
 def normalize_address(addr):
     """Normalize an address string for matching (uppercase, strip extra spaces)."""
     if not addr or not isinstance(addr, str):
@@ -75,76 +71,94 @@ def normalize_address(addr):
 
 
 def load_owner_lookup():
+    """Load owner names from the county tax rolls (built by update_owner_lookup.py).
+
+    Returns a dict with:
+      'by_county': {(COUNTY, ADDRESS): owner}
+      'by_house':  {(COUNTY, HOUSE_NUMBER): [(ADDRESS, owner), ...]} for near matches
+    """
     if not os.path.exists(owner_lookup_file):
-        print("[⚠️] owner_lookup.csv not found. Run update_owner_lookup.py first.")
+        print("[⚠️] owner lookup file not found. Run update_owner_lookup.py first.")
         print("     Owner names will NOT be added this run.")
         return {}
 
-    df = pd.read_csv(owner_lookup_file, dtype=str, low_memory=False)
-    df['FULL_PHY_ADDR'] = df['FULL_PHY_ADDR'].fillna('').str.upper().str.strip()
-    df['OWN_NAME'] = df['OWN_NAME'].fillna('').str.strip()
+    df = pd.read_csv(owner_lookup_file, dtype=str, low_memory=False,
+                     usecols=lambda c: c in ('FULL_PHY_ADDR', 'OWN_NAME', 'COUNTY'))
+    df = df.fillna('')
+    by_county, by_house = {}, {}
+    for addr, name, county in zip(df['FULL_PHY_ADDR'], df['OWN_NAME'], df['COUNTY']):
+        key = normalize_address(addr)
+        name = name.strip()
+        if not key or not name:
+            continue
+        county = county.strip().upper()
+        by_county.setdefault((county, key), name)
+        house = key.split(' ', 1)[0]
+        by_house.setdefault((county, house), []).append((key, name))
 
-    lookup = {}
-    for _, row in df.iterrows():
-        addr_key = normalize_address(row['FULL_PHY_ADDR'])
-        if addr_key:
-            lookup[addr_key] = row['OWN_NAME']
-
-    print(f"[✅] Owner lookup loaded: {len(lookup):,} addresses across counties")
-    return lookup
+    print(f"[✅] Owner lookup loaded: {len(by_county):,} addresses across counties")
+    return {'by_county': by_county, 'by_house': by_house}
 
 
-def lookup_owner(address, owner_lookup):
+def lookup_owner(address, county, owner_lookup):
+    """Find the owner for a listing address, within the listing's own county."""
     if not address or not owner_lookup:
         return ''
-    street = address.split(',')[0].strip()
+    county = str(county or '').strip().upper()
+    street = str(address).split(',')[0].strip()
     normalized = normalize_address(street)
-    if normalized in owner_lookup:
-        return owner_lookup[normalized]
-    for key, name in owner_lookup.items():
-        if len(normalized) >= 10 and key.startswith(normalized[:15]):
+    if not normalized:
+        return ''
+    exact = owner_lookup['by_county'].get((county, normalized))
+    if exact:
+        return exact
+    # Near match: same county, same house number, and one address starts with
+    # the other (covers "ST" vs "STREET", trailing unit text, and so on).
+    house = normalized.split(' ', 1)[0]
+    for key, name in owner_lookup['by_house'].get((county, house), []):
+        if len(normalized) >= 8 and (key.startswith(normalized) or normalized.startswith(key)):
             return name
     return ''
 
 
 def add_owner_names(df, owner_lookup):
     """Add OwnerName column to a DataFrame of listings."""
-    if not owner_lookup:
+    if not owner_lookup or df.empty:
         df['OwnerName'] = ''
         return df
-    df['OwnerName'] = df['Address'].apply(lambda addr: lookup_owner(addr, owner_lookup))
+    counties = df['County'] if 'County' in df.columns else pd.Series([''] * len(df), index=df.index)
+    df['OwnerName'] = [lookup_owner(a, c, owner_lookup) for a, c in zip(df['Address'], counties)]
     matched = (df['OwnerName'] != '').sum()
     print(f"[👤] Owner names matched: {matched}/{len(df)} listings ({matched/max(len(df),1)*100:.0f}%)")
     return df
 
 
-def build_removed_table(truly_removed_df):
-    """Build a plain-text table of removed listings for the email body."""
-    if truly_removed_df is None or truly_removed_df.empty:
-        return "  No removed listings today.\n"
+def _fmt_price(raw):
+    raw = str(raw)
+    try:
+        return f"${int(float(raw)):,}" if raw and raw != 'nan' else 'N/A'
+    except (ValueError, TypeError):
+        return 'N/A'
+
+
+def build_removed_table(rows_df):
+    """Build a plain-text table of listings that left the active list."""
+    if rows_df is None or rows_df.empty:
+        return "  None today.\n"
 
     lines = []
-    lines.append(f"  {'ADDRESS':<40} {'VILLAGE':<20} {'COUNTY':<10} {'PRICE':>10}  {'BED/BATH':<10}  {'SQFT':>6}  {'VLS#':<10}")
-    lines.append("  " + "-" * 118)
-
-    for _, row in truly_removed_df.iterrows():
-        address = str(row.get('Address', 'N/A'))[:38]
-        village = str(row.get('Village', 'N/A'))[:18]
-        county  = str(row.get('County', 'N/A'))[:8]
-        bed     = str(row.get('Bedrooms', '?'))
-        bath    = str(row.get('Baths', '?'))
-        sqft    = str(row.get('SquareFeet', 'N/A'))
-        vls     = str(row.get('VLSNumber', 'N/A'))
-
-        raw_price = str(row.get('Price', ''))
-        try:
-            price = f"${int(float(raw_price)):,}" if raw_price and raw_price != 'nan' else 'N/A'
-        except (ValueError, TypeError):
-            price = 'N/A'
-
-        bedbath = f"{bed}bd/{bath}ba"
-        lines.append(f"  {address:<40} {village:<20} {county:<10} {price:>10}  {bedbath:<10}  {sqft:>6}  {vls:<10}")
-
+    lines.append(f"  {'ADDRESS':<34} {'VILLAGE':<20} {'COUNTY':<8} {'PRICE':>10}  {'BD/BA':<9} {'DAYS':>5}  {'VLS#':<8} {'OWNER':<30}")
+    lines.append("  " + "-" * 132)
+    for _, row in rows_df.iterrows():
+        address = str(row.get('Address', 'N/A'))[:33]
+        village = str(row.get('Village', 'N/A'))[:19]
+        county  = str(row.get('County', 'N/A'))[:7]
+        bedbath = f"{row.get('Bedrooms', '?')}/{row.get('Baths', '?')}"[:9]
+        days    = row.get('DaysOnMarket', '')
+        days    = '' if pd.isna(days) or days == '' else str(int(float(days)))
+        vls     = str(row.get('VLSNumber', 'N/A'))[:8]
+        owner   = str(row.get('OwnerName', '') or '')[:30]
+        lines.append(f"  {address:<34} {village:<20} {county:<8} {_fmt_price(row.get('Price', '')):>10}  {bedbath:<9} {days:>5}  {vls:<8} {owner:<30}")
     return "\n".join(lines) + "\n"
 
 
@@ -235,38 +249,41 @@ def main():
         df_previous = pd.read_csv(previous_snapshot_path)
         print(f"[✅] Previous snapshot loaded: VLS_{previous_snapshot_date}.csv ({len(df_previous)} listings)")
 
-    # ── 6. Detect removed listings ─────────────────────────────────────────
+    # ── 6. Detect listings that left the active pre-owned list ───────────
+    # Two kinds:
+    #   • Off market: gone from the VLS site entirely (likely sold, expired or withdrawn)
+    #   • Status changed: still on the VLS site but no longer Active (for example
+    #     pending or sold) — the new status code from the site is shown as-is.
     removed_filename = f'VLS_removed_{today}.csv'
     removed_full_path = os.path.join(folder_path, removed_filename)
-    expired_count = 0
-    truly_removed_df = None
+    removed_df = pd.DataFrame(columns=LISTING_COLUMNS + ['Change', 'NewStatus', 'NewSaleType'])
 
     if not is_first_run:
         df_previous_active = df_previous[df_previous['Status'] == 'A']
-        removed_candidates = df_previous_active[~df_previous_active['ULIKey'].isin(df_today['ULIKey'])]
-
-        if not removed_candidates.empty:
-            truly_removed_df = check_removed_listings_against_vls(removed_candidates, all_homes)
-            expired_count = len(truly_removed_df)
-
-            if expired_count > 0:
-                truly_removed_df = add_owner_names(truly_removed_df.copy(), owner_lookup)
-                truly_removed_df.to_csv(removed_full_path, index=False, encoding='utf-8-sig')
-                print(f"[📂] {expired_count} removed listing(s) saved: {removed_filename}")
+        removed_df = df_previous_active[~df_previous_active['ULIKey'].isin(df_today['ULIKey'])].copy()
+        homes_by_key = {home.get("ULIKey"): home for home in all_homes}
+        changes, new_status, new_saletype = [], [], []
+        for key in removed_df['ULIKey']:
+            home = homes_by_key.get(key)
+            if home is None:
+                changes.append('Off market (sold, expired or withdrawn)')
+                new_status.append('')
+                new_saletype.append('')
             else:
-                print("[✅] No truly removed listings found today.")
-                pd.DataFrame(columns=LISTING_COLUMNS + ['OwnerName']).to_csv(
-                    removed_full_path, index=False, encoding='utf-8-sig'
-                )
-        else:
-            print("[✅] No removed listings detected today.")
-            pd.DataFrame(columns=LISTING_COLUMNS + ['OwnerName']).to_csv(
-                removed_full_path, index=False, encoding='utf-8-sig'
-            )
-    else:
-        pd.DataFrame(columns=LISTING_COLUMNS + ['OwnerName']).to_csv(
-            removed_full_path, index=False, encoding='utf-8-sig'
-        )
+                status = str(home.get('ListingStatus') or '')
+                changes.append(f"Status changed to '{status}'")
+                new_status.append(status)
+                new_saletype.append(str(home.get('SaleType') or ''))
+        removed_df['Change'] = changes
+        removed_df['NewStatus'] = new_status
+        removed_df['NewSaleType'] = new_saletype
+
+    off_market_df = removed_df[removed_df['Change'].str.startswith('Off market')] if not removed_df.empty else removed_df
+    status_changed_df = removed_df[~removed_df.index.isin(off_market_df.index)] if not removed_df.empty else removed_df
+    expired_count = len(off_market_df)
+    status_changed_count = len(status_changed_df)
+    print(f"[📂] Left the active list: {len(removed_df)} "
+          f"({expired_count} off market, {status_changed_count} status changed)")
 
     # ── 7. Update listing age tracking ────────────────────────────────────
     print("[🕒] Updating listing age tracker...")
@@ -305,15 +322,46 @@ def main():
     df_tracking.to_csv(tracking_file, index=False, encoding='utf-8-sig')
     print(f"[💾] Tracking database saved: {len(df_tracking)} total listings")
 
+    # Days tracked + owner names for listings that left the active list
+    days_by_key = dict(zip(df_tracking['ULIKey'], df_tracking['DaysOnMarket']))
+    if not removed_df.empty:
+        removed_df['DaysOnMarket'] = removed_df['ULIKey'].map(days_by_key)
+        removed_df = add_owner_names(removed_df, owner_lookup)
+        off_market_df = removed_df[removed_df['Change'].str.startswith('Off market')]
+        status_changed_df = removed_df[~removed_df.index.isin(off_market_df.index)]
+    else:
+        removed_df = removed_df.assign(DaysOnMarket=pd.Series(dtype=float), OwnerName=pd.Series(dtype=str))
+    removed_df.to_csv(removed_full_path, index=False, encoding='utf-8-sig')
+
     # ── 8. Build 5-month aged listings report ─────────────────────────────
+    # Days are counted from the first day the tracker saw the listing. Listings
+    # that were already for sale when tracking began are marked, because their
+    # real time on the market is longer than shown.
+    tracking_start = df_tracking['FirstSeen'].min()
     active_ulikeys = set(df_today['ULIKey'].tolist())
     aged_listings = df_tracking[
         (df_tracking['ULIKey'].isin(active_ulikeys)) &
         (df_tracking['DaysOnMarket'] >= 150)
     ].sort_values(by='DaysOnMarket', ascending=False).copy()
 
-    if not aged_listings.empty:
-        aged_listings = add_owner_names(aged_listings, owner_lookup)
+    current = df_today.set_index('ULIKey')
+    aged_listings = aged_listings.rename(columns={'Price': 'FirstSeenPrice'})
+    for col in ['County', 'Model', 'Bedrooms', 'Baths', 'SquareFeet', 'Pool']:
+        aged_listings[col] = aged_listings['ULIKey'].map(current[col])
+    aged_listings['CurrentPrice'] = aged_listings['ULIKey'].map(current['Price'])
+    aged_listings['PriceChange'] = (
+        pd.to_numeric(aged_listings['CurrentPrice'], errors='coerce') -
+        pd.to_numeric(aged_listings['FirstSeenPrice'], errors='coerce')
+    )
+    aged_listings['ListedBeforeTracking'] = (aged_listings['FirstSeen'] == tracking_start).map({True: 'Yes', False: ''})
+    aged_listings['FirstSeen'] = aged_listings['FirstSeen'].dt.strftime('%Y-%m-%d')
+    aged_listings = add_owner_names(aged_listings, owner_lookup)
+    aged_listings = aged_listings[[
+        'ULIKey', 'VLSNumber', 'Address', 'Village', 'County', 'Model',
+        'Bedrooms', 'Baths', 'SquareFeet', 'Pool',
+        'CurrentPrice', 'FirstSeenPrice', 'PriceChange',
+        'FirstSeen', 'DaysOnMarket', 'ListedBeforeTracking', 'OwnerName',
+    ]]
 
     aged_filename = f'VLS_5month_{today}.csv'
     aged_full_path = os.path.join(folder_path, aged_filename)
@@ -325,9 +373,10 @@ def main():
         print("[✅] No listings on market 5+ months")
 
     # ── 9. Build and send email ────────────────────────────────────────────
-    owner_lookup_status = f"{len(owner_lookup):,} addresses loaded" if owner_lookup else "NOT LOADED — run update_owner_lookup.py"
-
-    removed_table = build_removed_table(truly_removed_df)
+    if owner_lookup:
+        owner_lookup_status = f"{len(owner_lookup['by_county']):,} addresses loaded"
+    else:
+        owner_lookup_status = "NOT LOADED — the weekly county roll download has not succeeded yet"
 
     email_subject = f"VLS Tracker Report — {today}"
 
@@ -343,24 +392,31 @@ def main():
             f"Owner lookup:                  {owner_lookup_status}\n"
         )
     else:
+        compared_to = f"compared with {previous_snapshot_date}"
         email_body = (
-            f"Daily VLS Tracker run complete.\n\n"
+            f"Daily VLS Tracker run complete ({compared_to}).\n\n"
             f"─────────────────────────────\n"
-            f"Total homes from API:          {len(all_homes)}\n"
-            f"PreOwned & Active filtered:    {len(filtered_homes)}\n"
-            f"New listings added to tracker: {len(new_listings)}\n"
-            f"Total tracked listings:        {len(df_tracking)}\n"
-            f"Removed (sold/expired) today:  {expired_count}\n"
-            f"Listings on market 5+ months:  {len(aged_listings)}\n"
-            f"Owner lookup:                  {owner_lookup_status}\n"
+            f"Total homes from API:            {len(all_homes)}\n"
+            f"PreOwned & Active filtered:      {len(filtered_homes)}\n"
+            f"New listings added to tracker:   {len(new_listings)}\n"
+            f"Total tracked listings:          {len(df_tracking)}\n"
+            f"Possible expired/sold today:     {expired_count + status_changed_count}"
+            f"  ({expired_count} off market, {status_changed_count} status changed)\n"
+            f"Listings on market 5+ months:    {len(aged_listings)}\n"
+            f"Owner lookup:                    {owner_lookup_status}\n"
             f"─────────────────────────────\n\n"
-            f"REMOVED / SOLD LISTINGS TODAY ({expired_count})\n"
-            f"{'─' * 107}\n"
-            f"{removed_table}\n"
+            f"OFF MARKET — POSSIBLE EXPIRED / WITHDRAWN / SOLD ({expired_count})\n"
+            f"Gone from the VLS site since the last report.\n"
+            f"{'─' * 134}\n"
+            f"{build_removed_table(off_market_df)}\n"
+            f"STATUS CHANGED — POSSIBLE PENDING / SOLD ({status_changed_count})\n"
+            f"Still on the VLS site, but no longer Active.\n"
+            f"{'─' * 134}\n"
+            f"{build_removed_table(status_changed_df)}\n"
             f"─────────────────────────────\n"
             f"Attachments:\n"
-            f"  • {removed_filename} — full removed listings CSV\n"
-            f"  • {aged_filename}    — listings active 150+ days\n"
+            f"  • {removed_filename} — every listing that left the active list, with owner names\n"
+            f"  • {aged_filename} — listings active 150+ days, with current price and owner names\n"
         )
 
     attachments = [removed_full_path, aged_full_path]
