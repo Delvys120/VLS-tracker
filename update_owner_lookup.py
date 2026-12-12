@@ -30,10 +30,11 @@ LOOKUP_FILE = os.path.join(folder_path, 'owner_lookup.csv.gz')
 # Base URL for the current year's final NAL files:
 # https://floridarevenue.com/property/dataportal/Documents/PTO Data Portal/Tax Roll Data Files/NAL/{YEAR}F/
 #
-# County codes assigned by Florida DOR:
-#   Lake    = 35
-#   Marion  = 42
-#   Sumter  = 61
+# County numbers used in the DOR file names (checked on the DOR site
+# Dec 2026: "Lake 45 Final NAL 2026.zip", "Marion 52 ...", "Sumter 70 ..."):
+#   Lake    = 45
+#   Marion  = 52
+#   Sumter  = 70
 
 CURRENT_YEAR = datetime.now().year
 
@@ -55,9 +56,9 @@ BASE_URL = (
 )
 
 COUNTIES = [
-    {"name": "Lake",   "code": "35"},
-    {"name": "Marion", "code": "42"},
-    {"name": "Sumter", "code": "61"},
+    {"name": "Lake",   "code": "45"},
+    {"name": "Marion", "code": "52"},
+    {"name": "Sumter", "code": "70"},
 ]
 
 # ── NAL column positions we care about ────────────────────────────────────
@@ -118,6 +119,7 @@ def download_and_parse_nal(county_name, county_code):
                 f,
                 dtype=str,          # keep everything as string (parcel IDs have leading zeros)
                 low_memory=False,
+                usecols=lambda c: c in KEEP_COLS,  # NAL rows have 100+ columns
                 encoding='latin-1', # DOR files sometimes use latin-1
                 on_bad_lines='skip'
             )

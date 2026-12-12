@@ -73,9 +73,10 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: python main.py
 
-      # ── Commit all data files back to repo ───────────────────────────────
+      # ── Commit all data files back to repo (main branch only, so a test run
+      #    on another branch sends the email but doesn't change saved data) ──
       - name: Commit updated data files to repo
-        if: steps.guard.outputs.skip != 'true'
+        if: steps.guard.outputs.skip != 'true' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
